@@ -283,6 +283,12 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
           {m('set.autoSpeak')}
         </label>
 
+        <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" checked={form.tapToFlip}
+            onChange={(e) => setForm({ ...form, tapToFlip: e.target.checked })} />
+          {m('set.tapToFlip')}
+        </label>
+
         <button
           onClick={handleSave}
           className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold"

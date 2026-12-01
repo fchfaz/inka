@@ -477,6 +477,7 @@ export const Study: React.FC<StudyProps> = ({
             key={current.card.id}
             card={current.card}
             isFlipped={isFlipped}
+            onFlip={settings.tapToFlip ? handleFlip : undefined}
             disableAnimation={disableAnimation}
             onSpeak={handleSpeak}
           />

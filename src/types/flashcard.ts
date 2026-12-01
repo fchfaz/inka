@@ -60,6 +60,7 @@ export interface StudySettings {
   autoSpeak: boolean;           
   soundEnabled: boolean;        
   soundVolume: number;          
+  tapToFlip: boolean;
 }
 
 export const DEFAULT_SETTINGS: StudySettings = {
@@ -74,6 +75,7 @@ export const DEFAULT_SETTINGS: StudySettings = {
   autoSpeak: false,
   soundEnabled: true,
   soundVolume: 0.5,
+  tapToFlip: false,
 };
 
 export interface DeckPreset {

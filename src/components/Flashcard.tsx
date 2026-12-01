@@ -17,6 +17,7 @@ interface FlashcardProps {
 export const Flashcard: React.FC<FlashcardProps> = ({
   card,
   isFlipped,
+  onFlip,
   disableAnimation = false,
   onSpeak,
 }) => {
@@ -25,7 +26,8 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
   return (
     <div
-      className="w-full max-w-xl aspect-[1.6/1] sm:h-[340px] select-none perspective-1000 group my-2 notranslate"
+      onClick={onFlip}
+      className={`w-full max-w-xl aspect-[1.6/1] sm:h-[340px] ${onFlip ? 'cursor-pointer' : ''} select-none perspective-1000 group my-2 notranslate`}
       translate="no"
     >
       <div
