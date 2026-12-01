@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Moon, Sun, Info, Smartphone, HardDriveDownload, Save, Download, Upload, AlertTriangle, Volume2, Globe } from 'lucide-react';
+import { Moon, Sun, Info, Smartphone, HardDriveDownload, Save, Download, Upload, AlertTriangle, Volume2, Globe, RotateCw } from 'lucide-react';
 import { useTranslation } from '../context/useTranslation';
 import { useMsg } from '../context/useMsg';
 import { markBackupDone } from '../services/backupReminder';
@@ -224,6 +224,43 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
         </button>
       </div>
 
+      <div className={`${card} flex items-center justify-between`}>
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+            <RotateCw size={22} />
+          </div>
+          <div>
+            <h4 className="font-semibold text-slate-800 dark:text-white text-base">{m('set.tapToFlip')}</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {language === 'id'
+                ? 'Izinkan mengetuk kartu untuk membalik flashcard saat belajar'
+                : 'Allow tapping on the flashcard to flip it while studying'}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            const next = { ...form, tapToFlip: !form.tapToFlip };
+            setForm(next);
+            void saveSettings(next);
+          }}
+          role="switch"
+          aria-checked={form.tapToFlip}
+          aria-label={m('set.tapToFlip')}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+            form.tapToFlip ? 'bg-indigo-600' : 'bg-slate-300'
+          }`}
+        >
+          <span
+            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+              form.tapToFlip ? 'translate-x-6' : 'translate-x-1'
+            }`}
+          />
+        </button>
+      </div>
+
       
       <div className={`${card} space-y-4`}>
         <div className="flex items-center gap-2.5 text-slate-900 dark:text-white font-semibold">
@@ -281,12 +318,6 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
           <input type="checkbox" checked={form.autoSpeak}
             onChange={(e) => setForm({ ...form, autoSpeak: e.target.checked })} />
           {m('set.autoSpeak')}
-        </label>
-
-        <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-          <input type="checkbox" checked={form.tapToFlip}
-            onChange={(e) => setForm({ ...form, tapToFlip: e.target.checked })} />
-          {m('set.tapToFlip')}
         </label>
 
         <button
