@@ -196,9 +196,9 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
       </div>
 
       
-      <div className={`${card} flex items-center justify-between`}>
+      <div className={`${card} flex items-center justify-between gap-3`}>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+          <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
             {isDarkMode ? <Moon size={22} /> : <Sun size={22} />}
           </div>
           <div>
@@ -212,7 +212,7 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
           role="switch"
           aria-checked={isDarkMode}
           aria-label={t.themeTitle}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${
             isDarkMode ? 'bg-indigo-600' : 'bg-slate-300'
           }`}
         >
@@ -224,9 +224,9 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
         </button>
       </div>
 
-      <div className={`${card} flex items-center justify-between`}>
+      <div className={`${card} flex items-center justify-between gap-3`}>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+          <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">
             <RotateCw size={22} />
           </div>
           <div>
@@ -249,7 +249,7 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
           role="switch"
           aria-checked={form.tapToFlip}
           aria-label={m('set.tapToFlip')}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${
             form.tapToFlip ? 'bg-indigo-600' : 'bg-slate-300'
           }`}
         >

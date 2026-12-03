@@ -228,7 +228,7 @@ export const translations: Record<Language, Translations> = {
 
     settingsTitle: 'Pengaturan',
     settingsSubtitle: 'Konfigurasi target harian, algoritma FSRS, audio, dan pencadangan data.',
-    themeTitle: 'Mode Gelap (Dark Mode)',
+    themeTitle: 'Mode Gelap',
     themeSubtitle: 'Ubah tema tampilan antara gelap dan terang',
     languageTitle: 'Bahasa Aplikasi (Language)',
     languageSubtitle: 'Pilih bahasa antarmuka aplikasi',
