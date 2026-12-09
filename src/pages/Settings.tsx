@@ -138,7 +138,7 @@ export const Settings: React.FC<SettingsProps> = ({ isDarkMode, onToggleDarkMode
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-4 py-6 space-y-6">
+    <div className="w-full max-w-5xl mx-auto px-4 py-6 space-y-6">
       <div className="pb-3 border-b border-slate-200 dark:border-slate-800">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{t.settingsTitle}</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t.settingsSubtitle}</p>

@@ -438,7 +438,7 @@ export const Study: React.FC<StudyProps> = ({
   );
 
   return (
-    <div className="flex flex-col items-center justify-center w-full max-w-2xl mx-auto px-4 py-2">
+    <div className="flex flex-col items-center justify-center w-full max-w-5xl mx-auto px-4 py-2">
       {toast && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium max-w-[90vw]">
           {toast}

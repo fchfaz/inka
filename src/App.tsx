@@ -173,39 +173,41 @@ function MainContent() {
       )}
 
       
-      <main className="flex-1 flex flex-col justify-center items-center py-6 px-2 sm:px-4">
-        {currentPage === 'study' && (
-          <Study
-            currentDeck={currentDeck}
-            onSelectDeck={(deck) => setCurrentDeck(deck)}
-            onNavigateToDeckManager={() => setCurrentPage('decks')}
-            showDeckList={showDeckList}
-            onShowDeckListChange={setShowDeckList}
-          />
-        )}
-
-        <Suspense fallback={<PageFallback />}>
-          {currentPage === 'decks' && (
-            <DeckManager
+      <main className="flex-1 w-full py-6 px-2 sm:px-4">
+        <div key={currentPage} className="w-full max-w-5xl mx-auto animate-page-enter">
+          {currentPage === 'study' && (
+            <Study
               currentDeck={currentDeck}
               onSelectDeck={(deck) => setCurrentDeck(deck)}
+              onNavigateToDeckManager={() => setCurrentPage('decks')}
+              showDeckList={showDeckList}
+              onShowDeckListChange={setShowDeckList}
             />
           )}
 
-          {currentPage === 'stats' && (
-            <Statistics
-              currentDeck={currentDeck}
-              onNavigateToStudy={() => setCurrentPage('study')}
-            />
-          )}
+          <Suspense fallback={<PageFallback />}>
+            {currentPage === 'decks' && (
+              <DeckManager
+                currentDeck={currentDeck}
+                onSelectDeck={(deck) => setCurrentDeck(deck)}
+              />
+            )}
 
-          {currentPage === 'settings' && (
-            <Settings
-              isDarkMode={isDarkMode}
-              onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
-            />
-          )}
-        </Suspense>
+            {currentPage === 'stats' && (
+              <Statistics
+                currentDeck={currentDeck}
+                onNavigateToStudy={() => setCurrentPage('study')}
+              />
+            )}
+
+            {currentPage === 'settings' && (
+              <Settings
+                isDarkMode={isDarkMode}
+                onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
+              />
+            )}
+          </Suspense>
+        </div>
       </main>
     </div>
   );

@@ -194,7 +194,7 @@ export const Statistics: React.FC<StatisticsProps> = ({
   const hasEverReviewed = logs.length > 0;
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-4 space-y-6">
+    <div className="w-full max-w-5xl mx-auto px-4 py-4 space-y-6">
       
       {toastMsg && (
         <div className="fixed top-20 right-6 z-50 flex items-center gap-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold border border-slate-700">

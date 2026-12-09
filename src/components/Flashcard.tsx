@@ -27,7 +27,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
   return (
     <div
       onClick={onFlip}
-      className={`w-full max-w-xl aspect-[1.6/1] sm:h-[340px] ${onFlip ? 'cursor-pointer' : ''} select-none perspective-1000 group my-2 notranslate`}
+      className={`w-full max-w-xl h-[60vh] lg:h-[340px] ${onFlip ? 'cursor-pointer' : ''} select-none perspective-1000 group my-2 notranslate`}
       translate="no"
     >
       <div
