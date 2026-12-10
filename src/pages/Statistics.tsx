@@ -7,8 +7,6 @@ import {
   getAllCards,
   getCardsByDeck,
   getAllReviewLogs,
-  seedDummyReviewLogs,
-  clearAllReviewLogs,
 } from '../services/database';
 import {
   calculateStats,
@@ -31,7 +29,6 @@ import {
   ChevronDown,
   Sparkles,
   BookOpen,
-  Info,
   CheckCircle2,
   ListOrdered,
   PlusCircle,
@@ -68,7 +65,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
   const [cards, setCards] = useState<Flashcard[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isDeckDropdownOpen, setIsDeckDropdownOpen] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -93,12 +89,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
     }
   };
 
-  const showToast = (msg: string) => {
-    setToastMsg(msg);
-    setTimeout(() => setToastMsg(null), 3000);
-  };
-
-  
   const fetchStatsData = useCallback(async () => {
     const targetDeck = selectedDeckId === 'all' ? undefined : selectedDeckId;
     const [allDecks, fetchedLogs, fetchedCards] = await Promise.all([
@@ -108,19 +98,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
     ]);
     return { allDecks, fetchedLogs, fetchedCards };
   }, [selectedDeckId]);
-
-  const loadStatsData = useCallback(async () => {
-    try {
-      const data = await fetchStatsData();
-      setDecks(data.allDecks);
-      setLogs(data.fetchedLogs);
-      setCards(data.fetchedCards);
-    } catch (err) {
-      console.error('Failed to load stats data:', err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [fetchStatsData]);
 
   useEffect(() => {
     let cancelled = false;
@@ -157,25 +134,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
   }, [logs, cards, selectedDeckId, timeRange]);
 
   
-  const handleSeedData = async () => {
-    if (cards.length === 0) {
-      alert('Tidak ada kartu untuk di-seed review logs.');
-      return;
-    }
-    const deckId = selectedDeckId === 'all' ? (decks[0]?.id || 'deck-default') : selectedDeckId;
-    const count = await seedDummyReviewLogs(deckId, cards);
-    await loadStatsData();
-    showToast(`✓ Berhasil menambahkan ${count} riwayat review simulasi!`);
-  };
-
-  const handleClearLogs = async () => {
-    if (confirm('Yakin ingin mengosongkan semua riwayat review?')) {
-      await clearAllReviewLogs();
-      await loadStatsData();
-      showToast('Riwayat review telah dibersihkan.');
-    }
-  };
-
   const currentDeckName = useMemo(() => {
     if (selectedDeckId === 'all') return 'Semua Deck';
     return decks.find(d => d.id === selectedDeckId)?.name || 'Deck Ini';
@@ -195,15 +153,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-4 space-y-6">
-      
-      {toastMsg && (
-        <div className="fixed top-20 right-6 z-50 flex items-center gap-2 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold border border-slate-700">
-          <CheckCircle2 size={16} className="text-emerald-600" />
-          <span>{toastMsg}</span>
-        </div>
-      )}
-
-      
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -310,12 +259,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
               className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition shadow-xs"
             >
               Mulai Belajar Sekarang
-            </button>
-            <button
-              onClick={handleSeedData}
-              className="px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs sm:text-sm font-medium hover:bg-slate-50 transition"
-            >
-              Isi Data Simulasi (Testing)
             </button>
           </div>
         </div>
@@ -743,32 +686,6 @@ export const Statistics: React.FC<StatisticsProps> = ({
       </div>
 
       
-      <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1.5">
-        <div className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-          <Info size={15} className="text-indigo-500" />
-          <span>Catatan Penjadwalan Inka</span>
-        </div>
-        <p className="leading-relaxed">
-          Inka memakai algoritma FSRS: tiap kartu punya tanggal jatuh tempo sendiri yang dihitung dari stability dan difficulty kartu itu. Jadwal mendatang di atas dibaca langsung dari tanggal tersebut. Statistik status kartu dan retensi makin akurat seiring bertambahnya riwayat belajar.
-        </p>
-
-        
-        <div className="flex items-center gap-3 pt-2 text-[11px]">
-          <button
-            onClick={handleSeedData}
-            className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
-          >
-            + Tambah Data Review Simulasi
-          </button>
-          <span className="text-slate-300 dark:text-slate-700">|</span>
-          <button
-            onClick={handleClearLogs}
-            className="text-slate-600 dark:text-slate-400 hover:text-rose-500 hover:underline"
-          >
-            Bersihkan Riwayat Log
-          </button>
-        </div>
-      </div>
     </div>
   );
 };
