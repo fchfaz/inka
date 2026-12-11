@@ -372,9 +372,7 @@ export const DeckManager: React.FC<DeckManagerProps> = ({ currentDeck, onSelectD
   const handleBulkSuspend = async (suspend: boolean) => {
     if (!selectedDeck || selectedCardIds.size === 0) return;
     const targetCards = cards.filter((c) => selectedCardIds.has(c.id));
-    for (const c of targetCards) {
-      await saveCard({ ...c, suspended: suspend });
-    }
+    await Promise.all(targetCards.map((c) => saveCard({ ...c, suspended: suspend })));
     await refreshCards(selectedDeck.id);
     setSelectedCardIds(new Set());
     notify(`${targetCards.length} kartu ${suspend ? 'ditangguhkan' : 'diaktifkan kembali'}.`);
@@ -383,9 +381,7 @@ export const DeckManager: React.FC<DeckManagerProps> = ({ currentDeck, onSelectD
   const handleBulkDelete = async () => {
     if (!selectedDeck || selectedCardIds.size === 0) return;
     if (confirm(`Yakin ingin menghapus ${selectedCardIds.size} kartu terpilih?`)) {
-      for (const id of selectedCardIds) {
-        await deleteCard(id);
-      }
+      await Promise.all([...selectedCardIds].map((id) => deleteCard(id)));
       void pruneUnusedMedia().catch(() => undefined);
       await refreshCards(selectedDeck.id);
       setSelectedCardIds(new Set());
@@ -397,9 +393,7 @@ export const DeckManager: React.FC<DeckManagerProps> = ({ currentDeck, onSelectD
     if (!selectedDeck || selectedCardIds.size === 0) return;
     if (confirm(`Kembalikan ${selectedCardIds.size} kartu menjadi baru (reset progres)?`)) {
       const targetCards = cards.filter((c) => selectedCardIds.has(c.id));
-      for (const c of targetCards) {
-        await saveCard({ ...c, srs: undefined });
-      }
+      await Promise.all(targetCards.map((c) => saveCard({ ...c, srs: undefined })));
       await refreshCards(selectedDeck.id);
       setSelectedCardIds(new Set());
       notify(`${targetCards.length} kartu telah di-reset menjadi baru.`);
@@ -409,9 +403,7 @@ export const DeckManager: React.FC<DeckManagerProps> = ({ currentDeck, onSelectD
   const handleBulkFlag = async (flagNumber: number) => {
     if (!selectedDeck || selectedCardIds.size === 0) return;
     const targetCards = cards.filter((c) => selectedCardIds.has(c.id));
-    for (const c of targetCards) {
-      await saveCard({ ...c, flag: flagNumber === c.flag ? 0 : flagNumber });
-    }
+    await Promise.all(targetCards.map((c) => saveCard({ ...c, flag: flagNumber === c.flag ? 0 : flagNumber })));
     await refreshCards(selectedDeck.id);
     setSelectedCardIds(new Set());
     notify(`Flag kartu terpilih diperbarui.`);

@@ -203,10 +203,7 @@ export async function initializeDefaultDeck(): Promise<void> {
     ];
 
     const tx = db.transaction('cards', 'readwrite');
-    for (const card of initialCards) {
-      await tx.store.put(card);
-    }
-    await tx.done;
+    await Promise.all([...initialCards.map((card) => tx.store.put(card)), tx.done]);
   }
 }
 
@@ -228,9 +225,7 @@ export async function deleteDeck(deckId: string): Promise<void> {
 
   const cardStore = tx.objectStore('cards');
   const cards = await cardStore.index('by-deck').getAll(deckId);
-  for (const card of cards) {
-    await cardStore.delete(card.id);
-  }
+  await Promise.all(cards.map((card) => cardStore.delete(card.id)));
 
   
   let cursor = await tx.objectStore('revlog').index('by-deck').openCursor(deckId);
@@ -266,12 +261,10 @@ export async function getCardsByDeck(deckId: string): Promise<Flashcard[]> {
   }
 
   
-  const cards: Flashcard[] = [];
-  for (const id of descendantDeckIds) {
-    const deckCards = await db.getAllFromIndex('cards', 'by-deck', id);
-    cards.push(...deckCards);
-  }
-  return cards;
+  const perDeck = await Promise.all(
+    [...descendantDeckIds].map((id) => db.getAllFromIndex('cards', 'by-deck', id)),
+  );
+  return perDeck.flat();
 }
 
 
@@ -396,9 +389,7 @@ export async function deleteNote(noteId: string): Promise<void> {
   await tx.objectStore('notes').delete(noteId);
   const cardStore = tx.objectStore('cards');
   const cards: Flashcard[] = await cardStore.index('by-note').getAll(noteId);
-  for (const c of cards) {
-    await cardStore.delete(c.id);
-  }
+  await Promise.all(cards.map((c) => cardStore.delete(c.id)));
   await tx.done;
 }
 

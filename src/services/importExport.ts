@@ -73,11 +73,10 @@ export function validateRecallioBundle(data: unknown): { valid: boolean; error?:
 
 export async function exportRecallioBundle(): Promise<RecallioBundle> {
   const decks = await getAllDecks();
-  const bundleDecks = [];
-
-  for (const deck of decks) {
+  // Decks are independent: read them concurrently (Promise.all keeps the original order).
+  const bundleDecks = await Promise.all(decks.map(async (deck) => {
     const cards = await getCardsByDeck(deck.id);
-    bundleDecks.push({
+    return {
       id: deck.id,
       name: deck.name,
       description: deck.description || '',
@@ -93,8 +92,8 @@ export async function exportRecallioBundle(): Promise<RecallioBundle> {
         ...(stripMediaTokens(c.extra || '') ? { extra: stripMediaTokens(c.extra || '') } : {}),
         tags: c.tags || [],
       })),
-    });
-  }
+    };
+  }));
 
   return {
     schema: 'recallio.deck-bundle',
@@ -361,9 +360,11 @@ export async function restoreFullBackup(
     tx.objectStore('revlog').clear(),
     tx.objectStore('session_state').clear(),
   ]);
-  for (const d of backup.decks) await tx.objectStore('decks').put(d);
-  for (const c of backup.cards) await tx.objectStore('cards').put(c);
-  for (const l of backup.revlog) await tx.objectStore('revlog').put(l);
+  await Promise.all([
+    ...backup.decks.map((d) => tx.objectStore('decks').put(d)),
+    ...backup.cards.map((c) => tx.objectStore('cards').put(c)),
+    ...backup.revlog.map((l) => tx.objectStore('revlog').put(l)),
+  ]);
   await tx.objectStore('session_state').put({ ...DEFAULT_SETTINGS, ...backup.settings }, 'settings');
   
   await tx.objectStore('session_state').put(true, 'migrated_fsrs_v1');
