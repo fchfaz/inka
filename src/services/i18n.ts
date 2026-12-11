@@ -230,7 +230,7 @@ export const translations: Record<Language, Translations> = {
     settingsSubtitle: 'Konfigurasi target harian, algoritma FSRS, audio, dan pencadangan data.',
     themeTitle: 'Mode Gelap',
     themeSubtitle: 'Ubah tema tampilan antara gelap dan terang',
-    languageTitle: 'Bahasa Aplikasi (Language)',
+    languageTitle: 'Bahasa Aplikasi',
     languageSubtitle: 'Pilih bahasa antarmuka aplikasi',
     dailyTargetSectionTitle: 'Target & Batas Harian',
     dailyTargetSectionDesc: 'Jumlah kartu baru dan review maksimum yang akan disajikan setiap hari.',
